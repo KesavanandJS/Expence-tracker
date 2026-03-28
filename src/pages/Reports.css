@@ -1,0 +1,163 @@
+.reports-page {
+  animation: fadeIn 0.3s ease;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2xl);
+  gap: var(--spacing-lg);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-md);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.page-subtitle {
+  color: var(--color-light-text-secondary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+body.dark-mode .page-subtitle {
+  color: var(--color-dark-text-secondary);
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.chart-container {
+  width: 100%;
+  padding: var(--spacing-lg) 0;
+}
+
+/* Cards */
+.card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 var(--spacing-lg) 0;
+  color: var(--color-light-text);
+}
+
+body.dark-mode .card h3 {
+  color: var(--color-dark-text);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  color: var(--color-light-text-secondary);
+}
+
+body.dark-mode .empty-state {
+  color: var(--color-dark-text-secondary);
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  animation: slideInUp 0.3s ease;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-item h4 {
+  font-size: 0.9rem;
+  color: var(--color-light-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+body.dark-mode .summary-item h4 {
+  color: var(--color-dark-text-secondary);
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.summary-value.income {
+  color: var(--color-success);
+}
+
+.summary-value.expense {
+  color: var(--color-danger);
+}
+
+.summary-value.positive {
+  color: var(--color-success);
+}
+
+.summary-value.negative {
+  color: var(--color-danger);
+}
+
+body.dark-mode .summary-value {
+  color: var(--color-light-text);
+}
+
+/* Recharts Custom Styling */
+.recharts-surface {
+  font-family: inherit;
+}
+
+.recharts-text {
+  fill: var(--color-light-text);
+}
+
+body.dark-mode .recharts-text {
+  fill: var(--color-dark-text);
+}
+
+.recharts-cartesian-axis-line {
+  stroke: var(--color-light-border);
+}
+
+body.dark-mode .recharts-cartesian-axis-line {
+  stroke: var(--color-dark-border);
+}
+
+.recharts-cartesian-axis-tick {
+  color: var(--color-light-text-secondary);
+}
+
+body.dark-mode .recharts-cartesian-axis-tick {
+  color: var(--color-dark-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .page-header button {
+    width: 100%;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

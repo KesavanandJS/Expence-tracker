@@ -1,0 +1,38 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  background-color: var(--color-light-bg);
+}
+
+body.dark-mode .app-container {
+  background-color: var(--color-dark-bg);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background-color: var(--color-light-surface);
+  transition: var(--transition);
+}
+
+body.dark-mode .page-content {
+  background-color: var(--color-dark-bg);
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .page-content {
+    padding: var(--spacing-md);
+  }
+}

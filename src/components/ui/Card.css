@@ -1,0 +1,21 @@
+.card {
+  background-color: var(--color-light-bg);
+  border: 1px solid var(--color-light-border);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+body.dark-mode .card {
+  background-color: var(--color-dark-surface);
+  border: 2px solid var(--color-dark-border);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-mode .card:hover {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
