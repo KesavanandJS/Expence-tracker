@@ -12,7 +12,10 @@ function AppContent() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     return localStorage.getItem('darkMode') === 'true'
   })
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
+    // Default sidebar state based on screen size
+    return typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  })
 
   // Apply dark mode
   useEffect(() => {
@@ -24,12 +27,31 @@ function AppContent() {
     localStorage.setItem('darkMode', isDarkMode)
   }, [isDarkMode])
 
+  // Handle window resize to close sidebar on mobile
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setIsSidebarOpen(false)
+      }
+    }
+
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   const toggleDarkMode = () => {
     setIsDarkMode(!isDarkMode)
   }
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen)
+  }
+
+  const handleNavigate = () => {
+    // Close sidebar on mobile when navigating
+    if (window.innerWidth < 768) {
+      setIsSidebarOpen(false)
+    }
   }
 
   return (
@@ -40,6 +62,7 @@ function AppContent() {
         isOpen={isSidebarOpen}
         isDarkMode={isDarkMode}
         onToggleDarkMode={toggleDarkMode}
+        onNavigate={handleNavigate}
       />
       <div className="main-content">
         <Header

@@ -35,6 +35,7 @@ body.dark-mode .dashboard-subtitle {
   gap: var(--spacing-lg);
   cursor: pointer;
   transition: var(--transition);
+  overflow: hidden;
 }
 
 .overview-card:hover {
@@ -66,6 +67,7 @@ body.dark-mode .dashboard-subtitle {
 
 .card-content {
   flex: 1;
+  min-width: 0;
 }
 
 .card-label {
@@ -84,6 +86,7 @@ body.dark-mode .card-label {
   font-weight: 700;
   margin: 0;
   color: var(--color-light-text);
+  word-break: break-word;
 }
 
 body.dark-mode .card-value {
@@ -135,6 +138,7 @@ body.dark-mode .section-subtitle {
   border-radius: 6px;
   background-color: var(--color-light-surface);
   transition: var(--transition);
+  overflow: hidden;
 }
 
 body.dark-mode .transaction-item {
@@ -165,6 +169,9 @@ body.dark-mode .transaction-item:hover {
   font-weight: 500;
   margin: 0 0 4px 0;
   color: var(--color-light-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 body.dark-mode .transaction-title {
@@ -185,6 +192,7 @@ body.dark-mode .transaction-date {
   font-weight: 700;
   font-size: 1rem;
   white-space: nowrap;
+  margin-left: auto;
 }
 
 .transaction-amount.income {
@@ -220,5 +228,66 @@ body.dark-mode .empty-state {
 
   .section-header Button {
     width: 100%;
+  }
+
+  .transaction-item {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .transaction-amount {
+    width: 100%;
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .dashboard-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .dashboard-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .card-value {
+    font-size: 1.5rem;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .overview-card {
+    gap: var(--spacing-md);
+  }
+
+  .transaction-item {
+    padding: var(--spacing-sm);
+  }
+
+  .transaction-icon {
+    font-size: 1.25rem;
+  }
+
+  .transaction-title {
+    font-size: 0.95rem;
+  }
+
+  .transaction-date {
+    font-size: 0.8rem;
+  }
+
+  .transaction-amount {
+    font-size: 0.95rem;
+  }
+
+  .section-header {
+    gap: var(--spacing-sm);
   }
 }

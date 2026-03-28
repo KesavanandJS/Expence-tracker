@@ -55,6 +55,24 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 8px;

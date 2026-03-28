@@ -8,12 +8,20 @@ export default function Sidebar({
   isOpen,
   isDarkMode,
   onToggleDarkMode,
+  onNavigate,
 }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
     { id: 'transactions', label: 'Transactions', icon: Wallet },
     { id: 'reports', label: 'Reports', icon: FileText },
   ]
+
+  const handleNavigation = (pageId) => {
+    setCurrentPage(pageId)
+    if (onNavigate) {
+      onNavigate()
+    }
+  }
 
   return (
     <aside className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
@@ -31,7 +39,7 @@ export default function Sidebar({
             <button
               key={item.id}
               className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
-              onClick={() => setCurrentPage(item.id)}
+              onClick={() => handleNavigation(item.id)}
               title={!isOpen ? item.label : ''}
             >
               <Icon size={20} />

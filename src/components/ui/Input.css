@@ -92,5 +92,47 @@ body.dark-mode ::placeholder {
 @media (max-width: 640px) {
   .form-row {
     grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: var(--spacing-md);
+    font-size: 16px;
+  }
+
+  .form-error {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-label {
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+  }
+
+  .form-textarea {
+    min-height: 80px;
+  }
+
+  .required {
+    margin-left: 2px;
   }
 }

@@ -99,5 +99,56 @@ body.dark-mode .modal-close:hover {
   .modal-lg {
     width: 95%;
     height: auto;
+    max-height: 95vh;
+  }
+
+  .modal-header {
+    padding: var(--spacing-md);
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .modal-close svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .modal-body {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    max-height: 90vh;
+  }
+
+  .modal-sm,
+  .modal-md,
+  .modal-lg {
+    width: 98%;
+    max-height: 85vh;
+  }
+
+  .modal-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .modal-body {
+    padding: var(--spacing-md) var(--spacing-sm);
+    max-height: calc(85vh - 60px);
+    overflow-y: auto;
   }
 }

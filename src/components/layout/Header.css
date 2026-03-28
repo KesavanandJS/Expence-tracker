@@ -90,4 +90,30 @@ body.dark-mode .date-display {
   .date-display {
     display: none;
   }
+
+  .header-actions {
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header-title h1 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
 }

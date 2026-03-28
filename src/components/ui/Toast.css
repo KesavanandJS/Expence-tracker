@@ -82,5 +82,46 @@
 
   .toast {
     width: 100%;
+    padding: var(--spacing-md);
+  }
+
+  .toast-message {
+    font-size: 0.9rem;
+  }
+
+  .toast-icon {
+    min-width: 20px;
+  }
+
+  .toast-close {
+    width: 24px;
+    height: 24px;
+  }
+
+  .toast-close svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-container {
+    bottom: var(--spacing-sm);
+    right: var(--spacing-sm);
+    left: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .toast {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+  }
+
+  .toast-content {
+    gap: var(--spacing-sm);
+  }
+
+  .toast-message {
+    font-size: 0.85rem;
   }
 }
